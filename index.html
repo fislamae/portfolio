@@ -32,7 +32,6 @@ button{font:inherit}
 .dropdown{position:absolute;top:calc(100% + 8px);left:0;min-width:220px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:none}
 .nav-item:hover .dropdown,.nav-item:focus-within .dropdown,.nav-item.open .dropdown{display:block}
 .dropdown a{display:block;padding:10px 12px;border-radius:8px;font-size:13px;color:var(--muted)}
-.dropdown-install{display:block;width:100%;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--navy);text-align:left;font:700 13px inherit;cursor:pointer}.dropdown-install:hover{background:var(--surface-2)}
 .dropdown a:hover{background:var(--surface-2);color:var(--navy)}
 .nav-actions{display:flex;align-items:center;gap:8px}.install-btn{border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--navy);padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}.install-btn:hover{background:var(--line)}
 .icon-btn,.menu-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:17px}
@@ -170,10 +169,10 @@ img{max-width:100%!important}
    <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Career ▾</button><div class="dropdown"><a href="#experience">Professional Experience</a><a href="#assignments">Professional Assignments</a></div></div>
    <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Expertise ▾</button><div class="dropdown"><a href="#expertise">Core Competencies</a><a href="#assignments">Operations Highlights</a></div></div>
    <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Achievements ▾</button><div class="dropdown"><a href="#achievements">Achievements &amp; Awards</a><a href="#certifications">Certifications &amp; Training</a></div></div>
-   <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Documents ▾</button><div class="dropdown"><a href="#" id="printResume">Print Resume</a><a href="#" id="savePdf">Save as PDF</a><a href="#" id="printPortfolio">Print Full Portfolio</a><button class="dropdown-install" id="installApp" type="button">＋ Install App</button></div></div>
+   <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Documents ▾</button><div class="dropdown"><a href="#" id="printResume">Print Resume</a><a href="#" id="savePdf">Save as PDF</a><a href="#" id="printPortfolio">Print Full Portfolio</a></div></div>
    <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Contact ▾</button><div class="dropdown"><a href="#contact">Contact Details</a><a href="mailto:fakhrul20628@gmail.com">Send Email</a></div></div>
   </div>
-  <div class="nav-actions"><button class="icon-btn" id="themeToggle" aria-label="Switch to dark mode" title="Toggle light and dark mode">☾</button><button class="menu-btn" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">☰</button></div>
+  <div class="nav-actions"><button class="install-btn" id="installApp" type="button">＋ Install App</button><button class="icon-btn" id="themeToggle" aria-label="Switch to dark mode" title="Toggle light and dark mode">☾</button><button class="menu-btn" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">☰</button></div>
  </div>
 </nav>
 <header class="hero" id="home">
@@ -394,7 +393,7 @@ img{max-width:100%!important}
  let deferredInstall=null;const installButton=document.getElementById("installApp");window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstall=event;installButton.textContent="＋ Install FI-Portfolio"});installButton.addEventListener("click",async()=>{document.querySelectorAll(".nav-item").forEach(x=>x.classList.remove("open"));nav.classList.remove("mobile-open");menu.setAttribute("aria-expanded","false");menu.textContent="☰";if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null}else{alert("To install FI-Portfolio: on Android Chrome, open the browser menu and choose Install app or Add to Home screen. On iPhone Safari, tap Share, then Add to Home Screen.")}});
  if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}))}
  const back=document.getElementById('backTop');window.addEventListener('scroll',()=>back.classList.toggle('visible',window.scrollY>500),{passive:true});back.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
- document.addEventListener('click',e=>{if(!e.target.closest('.nav-item'))document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('open'))});
+ document.addEventListener('click',e=>{if(!e.target.closest('.nav-item'))document.querySelectorAll('.nav-item').forEach(x=>{x.classList.remove('open');x.querySelector('.nav-trigger').setAttribute('aria-expanded','false')});if(!e.target.closest('.site-nav')){nav.classList.remove('mobile-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation menu');menu.textContent='☰'}});
 })();
 </script>
 </body>

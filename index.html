@@ -24,11 +24,19 @@
             font-family: 'Hind Siliguri', sans-serif;
         }
 
+        html {
+            min-height: 100%;
+            overscroll-behavior-y: auto;
+        }
+
         body {
-            min-height: 100vh;
+            min-height: calc(100svh + 2px);
             display: grid;
             place-items: center;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior-y: auto;
+            touch-action: pan-y;
             background: radial-gradient(circle at 20% 20%, #1b2845 0%, var(--bg-1) 55%),
                         radial-gradient(circle at 80% 80%, #2d1b4e 0%, var(--bg-2) 60%);
             color: #f4f7ff;

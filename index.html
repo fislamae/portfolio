@@ -32,6 +32,7 @@ button{font:inherit}
 .dropdown{position:absolute;top:calc(100% + 8px);left:0;min-width:220px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:none}
 .nav-item:hover .dropdown,.nav-item:focus-within .dropdown,.nav-item.open .dropdown{display:block}
 .dropdown a{display:block;padding:10px 12px;border-radius:8px;font-size:13px;color:var(--muted)}
+.dropdown-install{display:block;width:100%;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--navy);text-align:left;font:700 13px inherit;cursor:pointer}.dropdown-install:hover{background:var(--surface-2)}
 .dropdown a:hover{background:var(--surface-2);color:var(--navy)}
 .nav-actions{display:flex;align-items:center;gap:8px}.install-btn{border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--navy);padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}.install-btn:hover{background:var(--line)}
 .icon-btn,.menu-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:17px}
@@ -104,21 +105,20 @@ footer{text-align:center;color:var(--muted);padding:26px 20px;border-top:1px sol
 @page{size:A4 portrait;margin:13mm 14mm 15mm}
 :root{color-scheme:light!important;--ink:#202938;--muted:#465267;--bg:#fff;--surface:#fff;--surface-2:#f4f6f9;--line:#dce3ec;--navy:#18345f;--blue:#2856a6;--gold:#b89552}
 *,*:before,*:after{box-shadow:none!important;text-shadow:none!important}
-html,body{width:auto!important;min-width:0!important;margin:0!important;padding:0!important;background:#fff!important;color:#202938!important;font-family:Arial,"Segoe UI",sans-serif!important;font-size:9.2pt!important;line-height:1.42!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{width:100%!important;min-width:0!important;margin:0!important;padding:0!important;background:#fff!important;color:#202938!important;font-family:Arial,"Segoe UI",sans-serif!important;font-size:9.2pt!important;line-height:1.42!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 body{padding-top:0!important}
-.site-nav,.hero-actions,.quick-strip,.back-top,.contact-links,.install-btn,.menu-btn,.skip-link{display:none!important}
-.hero{background:#18345f!important;color:#fff!important;border-radius:0!important;overflow:hidden!important;break-inside:avoid!important;page-break-inside:avoid!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+.site-nav,.hero-actions,.quick-strip,.back-top,.contact-links,.menu-btn,.skip-link{display:none!important}
+.hero{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:#18345f!important;background-color:#18345f!important;color:#fff!important;border:1px solid #18345f!important;border-radius:0!important;overflow:hidden!important;break-inside:avoid!important;page-break-inside:avoid!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 .hero:before,.hero:after{display:none!important}
-.hero-inner{display:grid!important;grid-template-columns:minmax(0,1fr) 34mm!important;gap:8mm!important;align-items:center!important;max-width:none!important;margin:0!important;padding:9mm 9mm 8mm!important}
-.hero-inner>div:first-child{min-width:0!important}
+.hero-inner{display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:center!important;gap:8mm!important;width:100%!important;max-width:none!important;min-height:48mm!important;margin:0!important;padding:7mm 8mm!important}
+.hero-inner>div:first-child{display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important}
 .hero h1{font-size:25pt!important;line-height:1.08!important;letter-spacing:-.5pt!important;margin:0 0 2mm!important;color:#fff!important}
 .hero-title{font-size:11pt!important;line-height:1.3!important;font-weight:700!important;color:#e6edf7!important;margin:0 0 2.5mm!important}
 .hero-copy{max-width:none!important;font-size:8.5pt!important;line-height:1.48!important;color:#edf2f8!important;margin:0!important}
-.hero-photo-wrap{justify-self:end!important;padding:1.5mm!important;border:1px solid rgba(255,255,255,.5)!important;border-radius:3mm!important;background:rgba(255,255,255,.08)!important}
-.hero-photo{display:block!important;width:31mm!important;height:38mm!important;object-fit:cover!important;object-position:top center!important;border:1.5px solid #fff!important;border-radius:2mm!important}
-main{display:block!important;max-width:none!important;margin:0!important;padding:5mm 0 0!important}
-main>section:not(#contact){margin:0 0 4mm!important;padding:0 0 3.5mm!important;background:#fff!important;border:0!important;border-bottom:1px solid #dce3ec!important;border-radius:0!important;break-inside:auto!important;page-break-inside:auto!important}
-.content-section{margin:0 0 4mm!important;padding:0 0 3.5mm!important;background:#fff!important;border:0!important;border-bottom:1px solid #dce3ec!important;border-radius:0!important;break-inside:auto!important;page-break-inside:auto!important}
+.hero-photo-wrap{display:block!important;flex:0 0 35mm!important;width:35mm!important;min-width:35mm!important;justify-self:auto!important;margin:0!important;padding:1.5mm!important;border:1px solid rgba(255,255,255,.65)!important;border-radius:3mm!important;background:rgba(255,255,255,.08)!important}
+.hero-photo{display:block!important;width:31mm!important;height:38mm!important;max-width:none!important;object-fit:cover!important;object-position:top center!important;border:1.5px solid #fff!important;border-radius:2mm!important}
+main{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:5mm 0 0!important}
+main>section:not(#contact),.content-section{width:100%!important;margin:0 0 4mm!important;padding:0 0 3.5mm!important;background:#fff!important;border:0!important;border-bottom:1px solid #dce3ec!important;border-radius:0!important;break-inside:auto!important;page-break-inside:auto!important}
 .content-section h2,main h2{display:flex!important;align-items:center!important;gap:2.5mm!important;font-size:11pt!important;line-height:1.2!important;letter-spacing:.035em!important;color:#18345f!important;margin:0 0 3mm!important;padding:0 0 2mm!important;border-bottom:1px solid #cbd5e1!important;break-after:avoid!important;page-break-after:avoid!important}
 .content-section h2:before,main h2:before{content:""!important;display:block!important;flex:0 0 1.2mm!important;width:1.2mm!important;height:5mm!important;background:#b89552!important;border-radius:2px!important}
 .content-section p{font-size:9pt!important;line-height:1.48!important;color:#354154!important;margin:0 0 2mm!important}
@@ -157,7 +157,6 @@ footer{font-size:7.5pt!important;color:#687386!important;text-align:center!impor
 a{color:inherit!important;text-decoration:none!important}
 img{max-width:100%!important}
 }
-}
 </style>
 </head>
 <body>
@@ -171,10 +170,10 @@ img{max-width:100%!important}
    <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Career ▾</button><div class="dropdown"><a href="#experience">Professional Experience</a><a href="#assignments">Professional Assignments</a></div></div>
    <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Expertise ▾</button><div class="dropdown"><a href="#expertise">Core Competencies</a><a href="#assignments">Operations Highlights</a></div></div>
    <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Achievements ▾</button><div class="dropdown"><a href="#achievements">Achievements &amp; Awards</a><a href="#certifications">Certifications &amp; Training</a></div></div>
-   <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Documents ▾</button><div class="dropdown"><a href="#" id="printResume">Print Resume</a><a href="#" id="savePdf">Save as PDF</a><a href="#" id="printPortfolio">Print Full Portfolio</a></div></div>
+   <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Documents ▾</button><div class="dropdown"><a href="#" id="printResume">Print Resume</a><a href="#" id="savePdf">Save as PDF</a><a href="#" id="printPortfolio">Print Full Portfolio</a><button class="dropdown-install" id="installApp" type="button">＋ Install App</button></div></div>
    <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Contact ▾</button><div class="dropdown"><a href="#contact">Contact Details</a><a href="mailto:fakhrul20628@gmail.com">Send Email</a></div></div>
   </div>
-  <div class="nav-actions"><button class="install-btn" id="installApp" type="button" aria-label="Install FI-Portfolio app">＋ Install App</button><button class="icon-btn" id="themeToggle" aria-label="Switch to dark mode" title="Toggle light and dark mode">☾</button><button class="menu-btn" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">☰</button></div>
+  <div class="nav-actions"><button class="icon-btn" id="themeToggle" aria-label="Switch to dark mode" title="Toggle light and dark mode">☾</button><button class="menu-btn" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">☰</button></div>
  </div>
 </nav>
 <header class="hero" id="home">
@@ -392,7 +391,7 @@ img{max-width:100%!important}
  function printPage(){window.print()}
  ['printResume','savePdf','printPortfolio','heroPrint'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('click',e=>{e.preventDefault();printPage()})});
  document.getElementById('year').textContent=new Date().getFullYear();
- let deferredInstall=null;const installButton=document.getElementById("installApp");window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstall=event;installButton.textContent="＋ Install FI-Portfolio"});installButton.addEventListener("click",async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null}else{alert("To install FI-Portfolio: on Android Chrome, open the browser menu and choose Install app or Add to Home screen. On iPhone Safari, tap Share, then Add to Home Screen.")}});
+ let deferredInstall=null;const installButton=document.getElementById("installApp");window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstall=event;installButton.textContent="＋ Install FI-Portfolio"});installButton.addEventListener("click",async()=>{document.querySelectorAll(".nav-item").forEach(x=>x.classList.remove("open"));nav.classList.remove("mobile-open");menu.setAttribute("aria-expanded","false");menu.textContent="☰";if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null}else{alert("To install FI-Portfolio: on Android Chrome, open the browser menu and choose Install app or Add to Home screen. On iPhone Safari, tap Share, then Add to Home Screen.")}});
  if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}))}
  const back=document.getElementById('backTop');window.addEventListener('scroll',()=>back.classList.toggle('visible',window.scrollY>500),{passive:true});back.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
  document.addEventListener('click',e=>{if(!e.target.closest('.nav-item'))document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('open'))});

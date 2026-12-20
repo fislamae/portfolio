@@ -26,67 +26,67 @@ section.panel{margin:26px 0;background:var(--surface);border:1px solid var(--lin
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.contact{background:linear-gradient(120deg,#e8eff1,#d9e5e8);color:#203f4d;border-radius:18px;padding:28px;display:flex;justify-content:space-between;gap:20px;align-items:center}.contact h2{margin:0;font-size:22px}.contact p{margin:4px 0;color:#4c6570;font-size:13px}.contact a{display:inline-block;background:white;color:#203f4d;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:800;margin:4px}footer{text-align:center;padding:24px;color:var(--muted);font-size:11px}
 @media(max-width:800px){.hero-inner{grid-template-columns:1fr;text-align:center;padding:44px 20px 76px}.portrait{justify-self:center;max-width:175px;grid-row:1}.hero-actions{justify-content:center}.highlights{grid-template-columns:1fr;margin-top:-45px}.grid3{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.contact{display:block}.contact>div:last-child{margin-top:14px}}
 @media(max-width:520px){.wrap{padding:25px 13px 48px}.panel,section.panel{padding:21px 17px}.grid3,.clients{grid-template-columns:1fr}.jobtop,.clienthead{flex-wrap:wrap}.period{white-space:normal}.hero h1{font-size:42px}.intro{font-size:14px}}
-@page{size:A4 portrait;margin:3.5mm}
+@page{size:A4 portrait;margin:5mm}
 .print-contact{display:none}
 @media print{
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;box-sizing:border-box!important}
-  html,body{width:auto!important;height:auto!important;margin:0!important;padding:0!important;background:#fff!important;color:#172b3a!important;font:5.1pt/1.08 Arial,sans-serif!important}
+  html,body{width:auto!important;height:auto!important;margin:0!important;padding:0!important;background:#fff!important;color:#172b3a!important;font:6.2pt/1.14 Arial,sans-serif!important}
   header,.hero-actions,footer,#contact{display:none!important}
-  .hero{display:block!important;width:100%!important;margin:0 0 1.2mm!important;padding:0!important;background:#e8eff1!important;border:1px solid #c7d4d9!important;border-radius:1.5mm!important;overflow:hidden!important;break-inside:avoid!important}
-  .hero-inner{display:grid!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:2mm!important;grid-template-columns:24mm minmax(0,1fr)!important;column-gap:3mm!important;align-items:center!important}
+  .hero{display:block!important;width:100%!important;margin:0 0 2mm!important;padding:0!important;background:#e8eff1!important;border:1px solid #c7d4d9!important;border-radius:2mm!important;overflow:hidden!important;break-inside:avoid!important}
+  .hero-inner{display:grid!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:2.5mm!important;grid-template-columns:29mm minmax(0,1fr)!important;column-gap:4mm!important;align-items:center!important}
   .hero-copy{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;text-align:left!important;grid-column:2!important;grid-row:1!important}
-  .hero h1{font-size:15pt!important;line-height:1!important;letter-spacing:-.035em!important;margin:0 0 .6mm!important}
-  .hero .role{font-size:7pt!important;line-height:1.08!important;margin:0!important}
-  .hero .intro{font-size:5.2pt!important;line-height:1.1!important;margin:.7mm 0 0!important;max-width:none!important}
-  .hero .portrait{display:block!important;width:24mm!important;height:30mm!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;justify-self:start!important;grid-column:1!important;grid-row:1!important;border:.7mm solid #fff!important;border-radius:1.5mm!important;box-shadow:none!important;overflow:hidden!important}
+  .hero h1{font-size:19pt!important;line-height:1.02!important;letter-spacing:-.035em!important;margin:0 0 1mm!important}
+  .hero .role{font-size:8.2pt!important;line-height:1.12!important;margin:0!important}
+  .hero .intro{font-size:6.4pt!important;line-height:1.18!important;margin:1.2mm 0 0!important;max-width:none!important}
+  .hero .portrait{display:block!important;width:29mm!important;height:36mm!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;justify-self:start!important;grid-column:1!important;grid-row:1!important;border:.8mm solid #fff!important;border-radius:1.5mm!important;box-shadow:none!important;overflow:hidden!important}
   .hero .portrait img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 35%!important;border-radius:1mm!important}
-  .print-contact{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:.7mm 4mm!important;margin-top:.8mm!important;font-size:5.2pt!important;line-height:1.05!important;font-weight:800!important;color:#173b4b!important}
-  main.wrap{display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;grid-auto-flow:row!important;align-items:start!important;gap:.8mm 1.2mm!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
-  .highlights{grid-column:1/-1!important;grid-row:1!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:.7mm!important;margin:0!important}
-  .highlight{padding:.7mm 1mm!important;border:1px solid #d5dfe3!important;border-radius:1mm!important;box-shadow:none!important}
-  .highlight strong{font-size:7pt!important;line-height:1!important}
-  .highlight span{font-size:4.8pt!important;line-height:1.05!important}
-  section.panel,.panel{min-width:0!important;margin:0!important;padding:1mm 1.2mm!important;border:1px solid #d5dfe3!important;border-radius:1mm!important;box-shadow:none!important;background:#fff!important;break-inside:avoid!important}
-  #profile{grid-column:1/-1!important;grid-row:2!important}
-  #highlights{grid-column:1/-1!important;grid-row:3!important}
-  #experience{grid-column:1!important;grid-row:4/span 2!important;break-inside:auto!important}
-  #clients{grid-column:2!important;grid-row:4!important}
-  #skills{grid-column:2!important;grid-row:5!important}
-  #credentials{grid-column:1!important;grid-row:6!important}
-  #achievements{grid-column:2!important;grid-row:6!important}
-  .section-title{font-size:5.8pt!important;line-height:1.05!important;margin:0 0 .6mm!important;padding:0 0 .35mm!important;letter-spacing:.06em!important}
-  .section-title:before{width:.7mm!important;height:1.9mm!important}
-  p{font-size:4.9pt!important;line-height:1.08!important;margin:0 0 .45mm!important}
+  .print-contact{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:1mm 5mm!important;margin-top:1.5mm!important;font-size:6.4pt!important;line-height:1.1!important;font-weight:800!important;color:#173b4b!important}
+  main.wrap{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-auto-flow:row!important;align-items:start!important;gap:1.5mm 2mm!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .highlights{grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:1.2mm!important;margin:0!important}
+  .highlight{padding:1.2mm 1.5mm!important;border:1px solid #d5dfe3!important;border-radius:1.2mm!important;box-shadow:none!important}
+  .highlight strong{font-size:8pt!important;line-height:1.05!important}
+  .highlight span{font-size:5.8pt!important;line-height:1.1!important}
+  section.panel,.panel{min-width:0!important;margin:0!important;padding:1.8mm 2mm!important;border:1px solid #d5dfe3!important;border-radius:1.5mm!important;box-shadow:none!important;background:#fff!important;break-inside:avoid!important}
+  #profile{grid-column:1!important}
+  #highlights{grid-column:2!important}
+  #experience{grid-column:1/-1!important;break-inside:auto!important}
+  #clients{grid-column:1/-1!important}
+  #skills{grid-column:1/-1!important}
+  #credentials{grid-column:1!important}
+  #achievements{grid-column:2!important}
+  .section-title{font-size:7.2pt!important;line-height:1.08!important;margin:0 0 1.2mm!important;padding:0 0 .8mm!important;letter-spacing:.07em!important;gap:1.5mm!important}
+  .section-title:before{width:.9mm!important;height:2.5mm!important;flex:0 0 .9mm!important}
+  p{font-size:6.1pt!important;line-height:1.15!important;margin:0 0 .8mm!important}
   #profile p:last-child{margin-bottom:0!important}
-  .grid3{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:.7mm!important}
-  .card{padding:.7mm!important;border-radius:.8mm!important}
-  .card h3{font-size:5pt!important;line-height:1.05!important;margin:0 0 .25mm!important}
-  .card p{font-size:4.6pt!important;line-height:1.05!important}
-  .timeline{margin-left:.8mm!important;padding-left:2mm!important;border-left:1px solid #ccd8dd!important}
-  .job{position:relative!important;margin:0 0 .8mm!important;break-inside:avoid!important}
-  .job:last-child{margin-bottom:0!important}
-  .job:before{width:1.1mm!important;height:1.1mm!important;left:-2.8mm!important;top:.5mm!important;border:1px solid #fff!important}
-  .jobtop{display:flex!important;gap:.5mm!important;align-items:flex-start!important}
-  .job h3{font-size:5.3pt!important;line-height:1.05!important;margin:0!important}
-  .period{font-size:4.5pt!important;padding:.15mm .5mm!important;white-space:nowrap!important}
-  .employer{font-size:4.8pt!important;line-height:1.05!important;margin-top:.2mm!important;gap:.5mm!important}
-  .employer img{width:3.8mm!important;height:3.8mm!important;object-fit:contain!important;background:#fff!important;padding:.2mm!important;border:1px solid #e1e7ea!important;border-radius:.7mm!important}
-  ul{padding-left:2mm!important;margin:.35mm 0 0!important}
-  li{font-size:4.6pt!important;line-height:1.05!important;margin:0 0 .25mm!important}
-  .clients{display:grid!important;grid-template-columns:1fr!important;gap:.45mm!important}
-  .client{padding:.45mm .7mm!important;border-radius:.7mm!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:.1mm .5mm!important;break-inside:avoid!important}
-  .clienthead{display:contents!important}
-  .client h3{font-size:5pt!important;line-height:1.05!important}
-  .client time{font-size:4.3pt!important;white-space:nowrap!important;align-self:center!important}
-  .client-name{display:flex!important;align-items:center!important;gap:.5mm!important}
-  .client-logo{width:3.8mm!important;height:3.8mm!important;flex:0 0 3.8mm!important;object-fit:contain!important;background:#fff!important;border:1px solid #e1e7ea!important;border-radius:.7mm!important;padding:.2mm!important}
-  .client p{grid-column:1/-1!important;font-size:4.5pt!important;line-height:1.05!important;margin:0 0 0 4.3mm!important}
-  .tags{gap:.4mm!important}.tags li{font-size:4.5pt!important;padding:.2mm .5mm!important}
-  .two{display:grid!important;grid-template-columns:1fr 1fr!important;gap:.7mm!important}
-  #credentials h3{font-size:5pt!important;line-height:1.05!important;margin:0 0 .25mm!important}
-  #credentials ul{margin:.25mm 0 0!important}
-  #achievements ul{margin:.2mm 0 0!important}
-  #achievements li{font-size:4.5pt!important}
+  .grid3{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:1mm!important}
+  #highlights .grid3{grid-template-columns:1fr!important;gap:.8mm!important}
+  .card{padding:1.1mm!important;border-radius:1mm!important}
+  .card h3{font-size:6.2pt!important;line-height:1.1!important;margin:0 0 .5mm!important}
+  .card p{font-size:5.8pt!important;line-height:1.12!important}
+  .timeline{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:3mm!important;row-gap:1.5mm!important;margin:0!important;padding:0!important;border:0!important}
+  .job{position:relative!important;margin:0!important;padding:0 0 0 2.2mm!important;break-inside:avoid!important;border-left:1px solid #ccd8dd!important}
+  .job:before{width:1.3mm!important;height:1.3mm!important;left:-.7mm!important;top:.5mm!important;border:1px solid #fff!important}
+  .jobtop{display:flex!important;gap:1mm!important;align-items:flex-start!important}
+  .job h3{font-size:6.5pt!important;line-height:1.1!important;margin:0!important}
+  .period{font-size:5.4pt!important;padding:.3mm .8mm!important;white-space:nowrap!important}
+  .employer{font-size:5.9pt!important;line-height:1.1!important;margin-top:.6mm!important;gap:1mm!important}
+  .employer img{width:4.5mm!important;height:4.5mm!important;object-fit:contain!important;background:#fff!important;padding:.3mm!important;border:1px solid #e1e7ea!important;border-radius:.8mm!important}
+  ul{padding-left:2.7mm!important;margin:.7mm 0 0!important}
+  li{font-size:5.8pt!important;line-height:1.13!important;margin:0 0 .55mm!important}
+  .clients{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:1mm!important}
+  .client{padding:1mm 1.2mm!important;border-radius:1mm!important;display:block!important;break-inside:avoid!important}
+  .clienthead{display:flex!important;justify-content:space-between!important;gap:.8mm!important;align-items:center!important}
+  .client h3{font-size:5.9pt!important;line-height:1.1!important;margin:0!important}
+  .client time{font-size:5.1pt!important;white-space:nowrap!important;align-self:center!important}
+  .client-name{display:flex!important;align-items:center!important;gap:.8mm!important}
+  .client-logo{width:4mm!important;height:4mm!important;flex:0 0 4mm!important;object-fit:contain!important;background:#fff!important;border:1px solid #e1e7ea!important;border-radius:.7mm!important;padding:.25mm!important}
+  .client p{font-size:5.5pt!important;line-height:1.1!important;margin:.5mm 0 0 4.8mm!important}
+  .tags{gap:.7mm!important}.tags li{font-size:5.7pt!important;padding:.45mm 1mm!important}
+  .two{display:grid!important;grid-template-columns:1fr!important;gap:1mm!important}
+  #credentials h3{font-size:6.2pt!important;line-height:1.1!important;margin:0 0 .5mm!important}
+  #credentials ul{margin:.4mm 0 1mm!important}
+  #achievements ul{margin:.4mm 0 0!important}
+  #achievements li{font-size:5.8pt!important;line-height:1.13!important}
   a{color:#173b4b!important;text-decoration:none!important}
 }
 

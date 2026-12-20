@@ -1,11 +1,9 @@
 # Company logo assets
 
-This directory contains sourced SVG artwork used by the portfolio.
+Only verified-source artwork is displayed in the portfolio.
 
-| Asset | Source file |
+| Asset | Provenance |
 |---|---|
-| kuwait-airways.svg | https://github.com/kuleyu/site-logotypus/blob/master/files/kuwait-airways.svg (asset credited on Wikimedia Commons to Kuwait Airways Company K.S.C.) |
-| amazon.svg | https://github.com/kuleyu/site-logotypus/blob/master/files/amazon.svg |
-| nomura.svg | https://github.com/kuleyu/site-logotypus/blob/master/files/nomura.svg |
+| kuwait-airways.svg | Wikimedia Commons file page identifies the source as kuwaitairways.com and the author as Kuwait Airways Company K.S.C.: https://commons.wikimedia.org/wiki/File:Kuwait_Airways_wordmark.svg |
 
-These are original brand artwork files sourced from a public logo archive, not recreated text placeholders. Remaining company logo assets are still being sourced and will be added only when a genuine source file can be verified.
+Other company logo files are not included until their genuine source artwork can be verified. No recreated text logos or unverified archive logos are used.

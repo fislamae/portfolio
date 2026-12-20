@@ -83,6 +83,12 @@ main{max-width:1120px;margin:auto;padding:48px 24px 80px}
 #experience .company-logo{width:28px;height:28px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:7px;padding:3px;flex:0 0 28px}
 #experience .job-location{font-size:11px;color:var(--muted);font-weight:600}
 
+.major-client-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.major-client-card{display:flex;align-items:center;gap:12px;min-height:82px;padding:14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}
+.major-client-logo{width:46px;height:46px;flex:0 0 46px;object-fit:contain;padding:4px;background:#fff;border:1px solid var(--line);border-radius:9px}
+.major-client-card h3{margin:0 0 3px;color:var(--navy);font-size:13px;line-height:1.35}
+.major-client-card p{margin:0;color:var(--muted);font-size:11.5px;line-height:1.5}
+@media(max-width:600px){.major-client-grid{grid-template-columns:1fr}.major-client-card{min-height:72px;padding:11px}.major-client-logo{width:42px;height:42px;flex-basis:42px}}
 #experience .job-title{font-size:14px}
 #experience .job-company{font-size:13px;font-weight:750;color:var(--blue)}
 #experience .job-date{white-space:nowrap}
@@ -181,7 +187,7 @@ img{max-width:100%!important}
   <div class="nav-links" id="navLinks">
    <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Home</button><div class="dropdown"><a href="#home">Overview</a><a href="#about">Professional Summary</a></div></div>
    <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Profile ▾</button><div class="dropdown"><a href="#about">About Me</a><a href="#education">Education &amp; Licenses</a></div></div>
-   <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Career ▾</button><div class="dropdown"><a href="#experience">Professional Experience</a><a href="#assignments">Professional Assignments</a></div></div>
+   <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Career ▾</button><div class="dropdown"><a href="#experience">Professional Experience</a><a href="#major-clients">Major Client Assignments</a><a href="#assignments">Professional Assignments</a></div></div>
    <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Expertise ▾</button><div class="dropdown"><a href="#expertise">Core Competencies</a><a href="#assignments">Operations Highlights</a></div></div>
    <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Achievements ▾</button><div class="dropdown"><a href="#achievements">Achievements &amp; Awards</a><a href="#certifications">Certifications &amp; Training</a></div></div>
    <div class="nav-item"><button class="nav-trigger" aria-expanded="false">Documents ▾</button><div class="dropdown"><a href="#" id="printResume">Print Resume</a><a href="#" id="savePdf">Save as PDF</a><a href="#" id="printPortfolio">Print Full Portfolio</a></div></div>
@@ -278,7 +284,21 @@ img{max-width:100%!important}
         </article>
         <article class="job">
           <div class="job-header"><div class="job-heading"><span class="job-title">Site Supervisor | Security Operations</span><span class="job-company"><img class="company-logo" src="https://www.google.com/s2/favicons?domain=centrepointstores.com&sz=128" alt="Centrepoint logo" loading="lazy" onerror="this.style.display='none'">Center Point (Al Ghurair)</span></div><span class="job-date">Jun 2014 – Dec 2017</span></div>
-          <ul><li>Monitored store sales floors via CCTV, conducted inventory audits, supervised security operations, and managed crowd control during peak hours.</li></ul>
+          <ul><li>Monitored store sa    <section id="major-clients" class="content-section">
+      <h2>Major Client Assignments</h2>
+      <p>Selected client organisations and professional assignments across security operations, aviation, corporate, hospitality and logistics environments.</p>
+      <div class="major-client-grid">
+        <article class="major-client-card"><img class="major-client-logo" src="https://www.google.com/s2/favicons?domain=damacproperties.com&sz=128" alt="DAMAC logo" loading="lazy" onerror="this.style.display='none'"><div><h3>DAMAC LOAMS</h3><p>Jan 2023 – Apr 2025 · CRO → SCC<br>Damac Park Tower, DIFC</p></div></article>
+        <article class="major-client-card"><img class="major-client-logo" src="https://www.google.com/s2/favicons?domain=kuwaitairways.com&sz=128" alt="Kuwait Airways logo" loading="lazy" onerror="this.style.display='none'"><div><h3>Kuwait Airways</h3><p>Feb 2022 – Dec 2022 · Security Officer<br>DXB Station</p></div></article>
+        <article class="major-client-card"><img class="major-client-logo" src="https://www.google.com/s2/favicons?domain=amazon.com&sz=128" alt="Amazon logo" loading="lazy" onerror="this.style.display='none'"><div><h3>Amazon</h3><p>Feb 2021 – Jan 2022 · HRB Team Lead<br>DXB3 Fulfillment Center</p></div></article>
+        <article class="major-client-card"><img class="major-client-logo" src="https://www.google.com/s2/favicons?domain=metropolitanhoteldubai.com&sz=128" alt="Metropolitan Hotel logo" loading="lazy" onerror="this.style.display='none'"><div><h3>Metropolitan Hotel</h3><p>Feb 2020 – Jan 2021 · Security Officer</p></div></article>
+        <article class="major-client-card"><img class="major-client-logo" src="https://www.google.com/s2/favicons?domain=nomura.com&sz=128" alt="Nomura logo" loading="lazy" onerror="this.style.display='none'"><div><h3>Nomura PLC</h3><p>Jan 2018 – Jan 2019 · Security Operations Specialist<br>DIFC</p></div></article>
+        <article class="major-client-card"><img class="major-client-logo" src="https://www.google.com/s2/favicons?domain=centrepointstores.com&sz=128" alt="Centrepoint logo" loading="lazy" onerror="this.style.display='none'"><div><h3>Center Point (Al Ghurair)</h3><p>Jun 2014 – Dec 2017 · Site Supervisor | Security Operations</p></div></article>
+        <article class="major-client-card"><img class="major-client-logo" src="https://www.google.com/s2/favicons?domain=dubaiairports.ae&sz=128" alt="Dubai Airports logo" loading="lazy" onerror="this.style.display='none'"><div><h3>Dubai International Airport</h3><p>Jun 2011 – Apr 2014 · CSR</p></div></article>
+      </div>
+    </section>
+
+les floors via CCTV, conducted inventory audits, supervised security operations, and managed crowd control during peak hours.</li></ul>
         </article>
         <article class="job">
           <div class="job-header"><div class="job-heading"><span class="job-title">CSR</span><span class="job-company"><img class="company-logo" src="https://www.google.com/s2/favicons?domain=dubaiairports.ae&sz=128" alt="Dubai Airports logo" loading="lazy" onerror="this.style.display='none'">Dubai International Airport</span></div><span class="job-date">Jun 2011 – Apr 2014</span></div>

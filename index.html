@@ -78,6 +78,11 @@ main{max-width:1120px;margin:auto;padding:48px 24px 80px}
 #experience .job:before{content:"";position:absolute;left:-32px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--gold)}
 #experience .job:last-child{margin-bottom:0}
 #experience .job-header{align-items:center}
+#experience .job-heading{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;min-width:0}
+#experience .job-company{display:inline-flex;align-items:center;gap:7px}
+#experience .company-logo{width:28px;height:28px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:7px;padding:3px;flex:0 0 28px}
+#experience .job-location{font-size:11px;color:var(--muted);font-weight:600}
+
 #experience .job-title{font-size:14px}
 #experience .job-company{font-size:13px;font-weight:750;color:var(--blue)}
 #experience .job-date{white-space:nowrap}
@@ -246,107 +251,39 @@ img{max-width:100%!important}
 
     <section id="experience" class="content-section">
       <h2>Professional Experience</h2>
-
       <div class="timeline">
-      <div class="job">
-        <div class="job-header">
-          <span class="job-title">IMC Controller / Secure 360 Administrator</span>
-          <span class="job-date">Apr 2025 – Present</span>
-        </div>
-        <div class="job-company">G4S Secure Solutions LLC</div>
-        <ul>
-          <li>Manage and administer 24/7 Security Command Center operations and G4S Secure 360 platform across UAE client sites.</li>
-          <li>Monitor, log, and generate daily incident reports, ensuring swift escalation and resolution of all emergency and operational incidents.</li>
-          <li>Coordinate between field staff, patrolling supervisors, local authorities, and G4S management during active investigations and critical inquiries.</li>
-          <li>Generate and manage 360-degree secure tags based on site-specific requirements, conducting monthly audits and report generation for corporate clients.</li>
-          <li>Develop SOPs, incident reporting templates, and client survey documentation while maintaining operational tracking.</li>
-          <li>Oversee day-to-day operational delivery, including staff deployment, shift rosters, attendance, and resource allocation to meet KPIs.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-header">
-          <span class="job-title">Security Command Centre (SCC) / Control Room Officer</span>
-          <span class="job-date">Jan 2023 – Apr 2025</span>
-        </div>
-        <div class="job-company">DAMAC LOAMS – Damac Park Tower, DIFC</div>
-        <ul>
-          <li>Operated integrated security dashboards 24/7 combining CCTV, BMS, access control, ANPR, and intercom systems across multi-property real estate assets.</li>
-          <li>Monitored intrusion, fire, and panic alarms continuously; dispatched emergency response units following strict SOPs and escalation protocols.</li>
-          <li>Oversaw vehicle and visitor access via ANPR and intercom, verifying credentials for employees, contractors, and visitors in restricted zones.</li>
-          <li>Conducted routine health checks and troubleshooting of security control systems and dashboards to ensure uninterrupted monitoring.</li>
-          <li>Maintained detailed daily operational logs, incident records, and alarm dispatch histories for compliance and management review.</li>
-          <li>Assisted in training new control room personnel on security protocols, software dashboards, and crisis management procedures.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-header">
-          <span class="job-title">Security Officer</span>
-          <span class="job-date">Feb 2022 – Dec 2022</span>
-        </div>
-        <div class="job-company">Kuwait Airways</div>
-        <ul>
-          <li>Performed aircraft security sweeps and verified credentials of flight crews, staff, and vendors in line with IATA, ICAO, and Kuwait Airways standards.</li>
-          <li>Coordinated emergency response actions with airport police and regulatory authorities during security alerts and inquiries.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-header">
-          <span class="job-title">Security Officer</span>
-          <span class="job-date">Feb 2021 – Jan 2022</span>
-        </div>
-        <div class="job-company">Amazon – DXB3 Fulfillment Center</div>
-        <ul>
-          <li>Controlled facility access points and monitored warehouse floors, loading docks, and perimeters using screening and archway metal detectors.</li>
-          <li>Audited high-risk-value (HRV) items and performed package checks to mitigate internal theft and loss, collaborating with Loss Prevention teams.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-header">
-          <span class="job-title">Security Officer</span>
-          <span class="job-date">Feb 2020 – Jan 2021</span>
-        </div>
-        <div class="job-company">Metropolitan Hotel</div>
-        <ul>
-          <li>Operated CCTV systems, monitored guest and staff access points, and managed emergency responses during medical or fire incidents.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-header">
-          <span class="job-title">Security Officer</span>
-          <span class="job-date">Jan 2018 – Jan 2019</span>
-        </div>
-        <div class="job-company">Nomura PLC (DIFC)</div>
-        <ul>
-          <li>Managed electronic access controls and CCTV operations, collaborating with IT and facilities teams to integrate physical and cyber security measures.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-header">
-          <span class="job-title">Security Officer</span>
-          <span class="job-date">Jun 2014 – Dec 2017</span>
-        </div>
-        <div class="job-company">Center Point (Al Ghurair)</div>
-        <ul>
-          <li>Monitored store sales floors via CCTV, conducted inventory audits, and managed crowd control during peak hours.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-header">
-          <span class="job-title">Customer Service Representative</span>
-          <span class="job-date">Jun 2011 – Apr 2014</span>
-        </div>
-        <div class="job-company">Dubai International Airport</div>
-        <ul>
-          <li>Managed passenger flow, queue control, and special passenger assistance across airport terminals.</li>
-        </ul>
-      </div>
+        <article class="job">
+          <div class="job-header"><div class="job-heading"><span class="job-title">IMC Controller / Secure 360 Administrator</span><span class="job-company"><img class="company-logo" src="https://www.google.com/s2/favicons?domain=g4s.com&sz=128" alt="G4S logo" loading="lazy" onerror="this.style.display='none'">G4S Secure Solutions LLC</span></div><span class="job-date">Apr 2025 – Present</span></div>
+          <ul><li>Manage and administer 24/7 Security Command Center operations and G4S Secure 360 platform across UAE client sites.</li><li>Monitor, log, and generate daily incident reports, ensuring swift escalation and resolution of emergency and operational incidents.</li><li>Coordinate between field staff, supervisors, local authorities, and G4S management during investigations and critical inquiries.</li><li>Generate and manage secure tags, conduct monthly audits, develop SOPs and reporting templates, and oversee staff deployment and shift operations.</li></ul>
+        </article>
+        <article class="job">
+          <div class="job-header"><div class="job-heading"><span class="job-title">CRO → SCC</span><span class="job-company"><img class="company-logo" src="https://www.google.com/s2/favicons?domain=damacproperties.com&sz=128" alt="DAMAC logo" loading="lazy" onerror="this.style.display='none'">DAMAC LOAMS</span><span class="job-location">Damac Park Tower, DIFC</span></div><span class="job-date">Jan 2023 – Apr 2025</span></div>
+          <ul><li>Operated integrated security dashboards 24/7 combining CCTV, BMS, access control, ANPR, and intercom systems across multi-property real estate assets.</li><li>Monitored intrusion, fire, and panic alarms; dispatched emergency response units following SOPs and escalation protocols.</li><li>Oversaw vehicle and visitor access, verified credentials, conducted system health checks, and maintained operational logs and incident records.</li></ul>
+        </article>
+        <article class="job">
+          <div class="job-header"><div class="job-heading"><span class="job-title">Security Officer</span><span class="job-company"><img class="company-logo" src="https://www.google.com/s2/favicons?domain=kuwaitairways.com&sz=128" alt="Kuwait Airways logo" loading="lazy" onerror="this.style.display='none'">Kuwait Airways</span><span class="job-location">DXB Station</span></div><span class="job-date">Feb 2022 – Dec 2022</span></div>
+          <ul><li>Performed aircraft security sweeps and verified credentials of flight crews, staff, and vendors in line with aviation security standards.</li><li>Coordinated emergency response actions with airport police and regulatory authorities during security alerts and inquiries.</li></ul>
+        </article>
+        <article class="job">
+          <div class="job-header"><div class="job-heading"><span class="job-title">HRB Team Lead</span><span class="job-company"><img class="company-logo" src="https://www.google.com/s2/favicons?domain=amazon.com&sz=128" alt="Amazon logo" loading="lazy" onerror="this.style.display='none'">Amazon</span><span class="job-location">DXB3 Fulfillment Center</span></div><span class="job-date">Feb 2021 – Jan 2022</span></div>
+          <ul><li>Supported security and high-risk-value operations at the fulfillment center, monitoring warehouse floors, loading docks, and facility access points.</li><li>Audited high-risk-value items and performed package checks to mitigate internal theft and loss in collaboration with Loss Prevention teams.</li></ul>
+        </article>
+        <article class="job">
+          <div class="job-header"><div class="job-heading"><span class="job-title">Security Officer</span><span class="job-company"><img class="company-logo" src="https://www.google.com/s2/favicons?domain=metropolitanhoteldubai.com&sz=128" alt="Metropolitan Hotel logo" loading="lazy" onerror="this.style.display='none'">Metropolitan Hotel</span></div><span class="job-date">Feb 2020 – Jan 2021</span></div>
+          <ul><li>Operated CCTV systems, monitored guest and staff access points, and managed emergency responses during medical or fire incidents.</li></ul>
+        </article>
+        <article class="job">
+          <div class="job-header"><div class="job-heading"><span class="job-title">Security Operations Specialist</span><span class="job-company"><img class="company-logo" src="https://www.google.com/s2/favicons?domain=nomura.com&sz=128" alt="Nomura logo" loading="lazy" onerror="this.style.display='none'">Nomura PLC</span><span class="job-location">DIFC</span></div><span class="job-date">Jan 2018 – Jan 2019</span></div>
+          <ul><li>Managed electronic access controls and CCTV operations, collaborating with IT and facilities teams to integrate physical and cyber security measures.</li></ul>
+        </article>
+        <article class="job">
+          <div class="job-header"><div class="job-heading"><span class="job-title">Site Supervisor | Security Operations</span><span class="job-company"><img class="company-logo" src="https://www.google.com/s2/favicons?domain=centrepointstores.com&sz=128" alt="Centrepoint logo" loading="lazy" onerror="this.style.display='none'">Center Point (Al Ghurair)</span></div><span class="job-date">Jun 2014 – Dec 2017</span></div>
+          <ul><li>Monitored store sales floors via CCTV, conducted inventory audits, supervised security operations, and managed crowd control during peak hours.</li></ul>
+        </article>
+        <article class="job">
+          <div class="job-header"><div class="job-heading"><span class="job-title">CSR</span><span class="job-company"><img class="company-logo" src="https://www.google.com/s2/favicons?domain=dubaiairports.ae&sz=128" alt="Dubai Airports logo" loading="lazy" onerror="this.style.display='none'">Dubai International Airport</span></div><span class="job-date">Jun 2011 – Apr 2014</span></div>
+          <ul><li>Managed passenger flow, queue control, and special passenger assistance across airport terminals.</li></ul>
+        </article>
       </div>
     </section>
 

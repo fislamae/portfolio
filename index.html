@@ -72,6 +72,16 @@ main{max-width:1120px;margin:auto;padding:48px 24px 80px}
 .skill-card p{font-size:12.5px;margin:0;line-height:1.7}
 .job{margin:0 0 24px;padding:0 0 0 19px;border-left:2px solid var(--gold)}
 .job:last-child{margin-bottom:0}
+/* Career timeline styled to match the reference portfolio */
+#experience .timeline{position:relative;margin:4px 0 0 8px;padding-left:24px;border-left:2px solid var(--line)}
+#experience .job{position:relative;margin:0 0 25px;padding:0 0 0 0;border-left:0}
+#experience .job:before{content:"";position:absolute;left:-32px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--gold)}
+#experience .job:last-child{margin-bottom:0}
+#experience .job-header{align-items:center}
+#experience .job-title{font-size:14px}
+#experience .job-company{font-size:13px;font-weight:750;color:var(--blue)}
+#experience .job-date{white-space:nowrap}
+#experience .job ul{margin-top:9px}
 .job-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:5px}
 .job-title{font-weight:800;color:var(--ink);font-size:14px}
 .job-company{color:var(--blue);font-size:13px;font-weight:750}
@@ -237,6 +247,7 @@ img{max-width:100%!important}
     <section id="experience" class="content-section">
       <h2>Professional Experience</h2>
 
+      <div class="timeline">
       <div class="job">
         <div class="job-header">
           <span class="job-title">IMC Controller / Secure 360 Administrator</span>
@@ -335,6 +346,7 @@ img{max-width:100%!important}
         <ul>
           <li>Managed passenger flow, queue control, and special passenger assistance across airport terminals.</li>
         </ul>
+      </div>
       </div>
     </section>
 

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#172b3a">
+<title>Private Documents Upload | Fakhrul Islam</title>
+<style>
+:root{color-scheme:light;--bg:#f2f5f7;--surface:#fff;--ink:#172b3a;--muted:#637580;--line:#dce5e9;--brand:#244b5b;--accent:#c49b59}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}.wrap{max-width:760px;margin:6vh auto;padding:20px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,34px);box-shadow:0 16px 44px #172b3a12}.eyebrow{color:var(--brand);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}h1{font-size:clamp(26px,5vw,36px);line-height:1.1;margin:8px 0}p{color:var(--muted)}label{display:block;font-weight:700;font-size:13px;margin:18px 0 7px}input[type=password],input[type=url]{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;font:inherit}input[type=file]{width:100%;padding:16px;border:1px dashed #9aadb7;border-radius:12px;background:#f8fafb}button{border:0;border-radius:10px;padding:12px 17px;background:var(--brand);color:#fff;font-weight:800;font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}.muted{font-size:12px;color:var(--muted)}.status{margin-top:14px;padding:11px 13px;border-radius:10px;background:#eef3f5;color:#244b5b;white-space:pre-wrap}.hidden{display:none!important}.files{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}.file{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.file strong{display:block;overflow-wrap:anywhere}.file small{color:var(--muted)}.file a{color:var(--brand);font-weight:800;text-decoration:none;white-space:nowrap}.top{display:flex;justify-content:space-between;gap:12px;align-items:center}.logout{background:#edf2f4;color:var(--ink)}.progress{height:7px;background:#e6ecef;border-radius:9px;overflow:hidden;margin-top:12px}.progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+</style></head>
+<body><main class="wrap"><section class="panel">
+<div class="eyebrow">Private Admin Tool</div><h1>Documents Upload</h1><p>Upload and manage your professional documents from your phone or computer. Files remain private and require your admin password to access.</p>
+<div id="login">
+<label for="api">Secure upload service URL</label><input id="api" type="url" placeholder="https://your-worker.your-subdomain.workers.dev" autocomplete="url">
+<label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your private upload password">
+<div class="row"><button id="connect">Connect securely</button></div>
+<p class="muted">Your password is used only for requests in this browser session. It is not saved in this website.</p>
+</div>
+<div id="app" class="hidden">
+<div class="top"><strong>Upload a document</strong><button id="logout" class="logout">Log out</button></div>
+<label for="files">Choose files</label><input id="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt">
+<p class="muted">Allowed: PDF, JPG, PNG, DOC/DOCX, XLS/XLSX, PPT/PPTX and TXT. Maximum 25 MB per file.</p>
+<div class="row"><button id="upload">Upload selected files</button><button id="refresh" class="logout">Refresh list</button></div>
+<div class="progress"><i id="bar"></i></div>
+<div id="status" class="status" role="status" aria-live="polite">Connected area is ready.</div>
+<div class="files"><strong>Private document library</strong><div id="list"><p class="muted">No files loaded.</p></div></div>
+</div>
+</section></main>
+<script>
+const $=id=>document.getElementById(id);let api='',password='';
+const allowed=new Set(['pdf','jpg','jpeg','png','doc','docx','xls','xlsx','ppt','pptx','txt']);
+function message(t){$('status').textContent=t}
+function auth(){return {'Authorization':'Bearer '+password}}
+async function request(path,options={}){const r=await fetch(api.replace(/\/$/,'')+path,{...options,headers:{...auth(),...(options.headers||{})}});if(!r.ok){let t='Request failed ('+r.status+')';try{const j=await r.json();t=j.error||t}catch{}throw Error(t)}return r}
+$('connect').onclick=async()=>{api=$('api').value.trim();password=$('password').value;if(!/^https:\/\//i.test(api)||!password){alert('Enter the secure service URL and admin password.');return}try{const r=await request('/api/files');const j=await r.json();$('login').classList.add('hidden');$('app').classList.remove('hidden');message('Secure connection established.');render(j.files||[])}catch(e){message('Connection failed: '+e.message)}};
+$('logout').onclick=()=>{password='';api='';$('password').value='';$('files').value='';$('app').classList.add('hidden');$('login').classList.remove('hidden');$('list').innerHTML=''};
+function render(files){$('list').innerHTML='';if(!files.length){$('list').innerHTML='<p class="muted">No documents uploaded yet.</p>';return}for(const f of files){const row=document.createElement('div');row.className='file';const info=document.createElement('div');const name=document.createElement('strong');name.textContent=f.name;const meta=document.createElement('small');meta.textContent=(f.size/1024/1024).toFixed(2)+' MB · '+new Date(f.uploaded).toLocaleString();info.append(name,meta);const a=document.createElement('a');a.href=api.replace(/\/$/,'')+'/api/download?key='+encodeURIComponent(f.key);a.textContent='Download';a.target='_blank';a.rel='noopener';a.addEventListener('click',async e=>{e.preventDefault();try{const r=await request('/api/download?key='+encodeURIComponent(f.key));const blob=await r.blob();const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=f.name;link.click();URL.revokeObjectURL(url)}catch(err){message('Download failed: '+err.message)}});row.append(info,a);$('list').append(row)}}
+$('refresh').onclick=async()=>{try{const r=await request('/api/files');const j=await r.json();render(j.files||[]);message('Document list refreshed.')}catch(e){message(e.message)}};
+$('upload').onclick=async()=>{const files=[...$('files').files];if(!files.length){message('Choose at least one file first.');return}for(const f of files){const ext=f.name.split('.').pop().toLowerCase();if(!allowed.has(ext)){message('Not allowed: '+f.name);return}if(f.size>25*1024*1024){message('File exceeds 25 MB: '+f.name);return}}$('upload').disabled=true;$('bar').style.width='0%';let done=0;try{for(const f of files){const form=new FormData();form.append('file',f,f.name);await request('/api/upload',{method:'POST',body:form});done++;$('bar').style.width=(done/files.length*100)+'%';message('Uploaded '+done+' of '+files.length+' file(s).')}const r=await request('/api/files');const j=await r.json();render(j.files||[]);$('files').value='';message('Upload complete. '+done+' file(s) saved privately.')}catch(e){message('Upload stopped: '+e.message)}finally{$('upload').disabled=false}};
+</script></body></html>

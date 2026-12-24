@@ -6,4 +6,9 @@ const owner='fislamae',repo='portfolio',branch='documents-library',folder='docum
 const list=document.getElementById('list');
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 fetch('https://api.github.com/repos/'+owner+'/'+repo+'/contents/'+folder+'?ref='+branch,{headers:{'Accept':'application/vnd.github+json'}}).then(r=>{if(!r.ok)throw Error('GitHub returned '+r.status);return r.json()}).then(files=>{const docs=files.filter(f=>f.type==='file'&&f.name!=='README.md');if(!docs.length){list.innerHTML='<div class="state">No documents uploaded yet. Use “Upload Documents” to add your first file.</div>';return;}list.innerHTML=docs.map(f=>'<article class="file"><div><a href="'+esc(f.download_url)+'" target="_blank" rel="noopener">'+esc(f.name)+'</a><div class="meta">'+(f.size<1024?f.size+' bytes':(f.size/1024).toFixed(1)+' KB')+'</div></div><a class="btn" href="'+esc(f.download_url)+'" download>Download</a></article>').join('')}).catch(e=>{list.innerHTML='<div class="state">Could not load the file list. Please refresh later. ('+esc(e.message)+')</div>'});
-</script></body></html>
+</script><script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
+}
+</script>
+</body></html>

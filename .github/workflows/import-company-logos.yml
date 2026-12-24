@@ -33,7 +33,7 @@ jobs:
               raise RuntimeError(f"{name}: file too small ({len(data)} bytes), source={final_url}")
             if kind == "svg" and b"<svg" not in data[:5000].lower():
               raise RuntimeError(f"{name}: response is not SVG, type={content_type}, source={final_url}")
-            if kind == "png" and not data.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+            if kind == "png" and not data.startswith(b"\x89PNG\r\n\x1a\n"):
               raise RuntimeError(f"{name}: response is not PNG, type={content_type}, source={final_url}")
             with open("assets/logos/" + name, "wb") as f:
               f.write(data)

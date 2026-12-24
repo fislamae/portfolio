@@ -13,6 +13,7 @@ const CORE_ASSETS = [
   "./assets/logos/amazon.ico",
   "./assets/logos/amazon.svg",
   "./assets/logos/centrepoint.svg",
+  "./assets/logos/centrepoint.png",
   "./assets/logos/damac.svg",
   "./assets/logos/dubai-airports.ico",
   "./assets/logos/dubai-airports.svg",

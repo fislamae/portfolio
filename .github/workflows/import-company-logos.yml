@@ -1,4 +1,4 @@
-name: Import original DAMAC and Centrepoint logo files
+name: Import DAMAC and Centrepoint logos
 on:
   push:
     branches: ["main"]
@@ -10,29 +10,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download source logo files
+      - name: Download DAMAC and Centrepoint logo assets
         run: |
           python - <<'PY'
           import ssl, urllib.request, os
           ctx=ssl._create_unverified_context()
           sources={
             "damac.svg":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Damac_logo.svg",
-            "centrepoint.svg":"https://uaelogos.ae/public/download-logo/centrepoint/2729"
+            "centrepoint.png":"https://uaelogos.ae/storage/2728/conversions/Centerpoint-thumb.png"
           }
           os.makedirs("assets/logos",exist_ok=True)
           for name,url in sources.items():
-            req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; PortfolioAssetImport/1.0)","Accept":"image/svg+xml,image/*,*/*"})
-            with urllib.request.urlopen(req,timeout=40,context=ctx) as r:
-              data=r.read(); ctype=r.headers.get("Content-Type","").lower(); final=r.geturl()
+            req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0","Accept":"image/*,*/*"})
+            with urllib.request.urlopen(req,timeout=40,context=ctx) as r: data=r.read(); ct=r.headers.get("Content-Type","").lower(); final=r.geturl()
             if len(data)<300 or not (b"<svg" in data[:2000] or b"<?xml" in data[:2000] or data.startswith(b"\x89PNG") or data.startswith(b"\xff\xd8")):
-              raise RuntimeError(f"Unexpected response for {name}: {ctype}, {len(data)} bytes, {final}")
+              raise RuntimeError(f"Invalid logo response: {name}, {ct}, {len(data)}, {final}")
             open("assets/logos/"+name,"wb").write(data)
-            print(f"IMPORTED {name} from {final}; {len(data)} bytes; {ctype}")
+            print(f"IMPORTED {name} from {final}; {len(data)} bytes")
           PY
-      - name: Update local references and commit
+      - name: Update Centrepoint image reference and commit
         run: |
+          python - <<'PY'
+          for f in ("index.html","preview/index.html"):
+            try:
+              s=open(f,encoding="utf-8").read().replace("./assets/logos/centrepoint.svg","./assets/logos/centrepoint.png").replace("../assets/logos/centrepoint.svg","../assets/logos/centrepoint.png")
+              open(f,"w",encoding="utf-8").write(s)
+            except FileNotFoundError: pass
+          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/logos
-          git commit -m "Add DAMAC and Centrepoint source logo files"
+          git add assets/logos index.html preview/index.html
+          git commit -m "Add DAMAC and Centrepoint logo assets"
           git push

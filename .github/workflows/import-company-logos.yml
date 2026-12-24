@@ -1,0 +1,97 @@
+name: Import original company website icons
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/import-company-logos.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Download icons directly from company websites
+        run: |
+          python - <<'PY'
+          import os, re, urllib.request
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin, urlparse
+
+          sites = {
+            "g4s": "https://www.g4s.com/en-ae",
+            "damac": "https://www.damacproperties.com/",
+            "kuwait-airways": "https://www.kuwaitairways.com/",
+            "amazon": "https://www.amazon.com/",
+            "metropolitan-hotel": "https://www.metropolitanhoteldubai.com/",
+            "nomura": "https://www.nomura.com/",
+            "centrepoint": "https://www.centrepointstores.com/ae/en",
+            "dubai-airports": "https://www.dubaiairports.ae/"
+          }
+
+          class IconParser(HTMLParser):
+            def __init__(self):
+              super().__init__()
+              self.icons = []
+            def handle_starttag(self, tag, attrs):
+              if tag.lower() != "link": return
+              a = dict(attrs)
+              rel = a.get("rel", "").lower()
+              href = a.get("href")
+              if href and ("icon" in rel or "apple-touch-icon" in rel):
+                self.icons.append((a.get("sizes", ""), href, rel))
+
+          os.makedirs("assets/logos", exist_ok=True)
+          for name, page in sites.items():
+            req = urllib.request.Request(page, headers={"User-Agent":"Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=25) as response:
+              html = response.read().decode("utf-8", "replace")
+              final_url = response.geturl()
+            parser = IconParser()
+            parser.feed(html)
+            candidates = sorted(parser.icons, key=lambda x: (("apple" in x[2]), x[0] != ""))
+            candidates.reverse()
+            candidates += [("", "/favicon.ico", "icon")]
+            saved = False
+            for _, href, _ in candidates:
+              url = urljoin(final_url, href)
+              try:
+                rq = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0"})
+                with urllib.request.urlopen(rq, timeout=25) as r:
+                  data = r.read()
+                  ctype = r.headers.get("Content-Type", "").lower()
+                  final = r.geturl()
+                if len(data) < 100 or not (ctype.startswith("image/") or data.startswith((b"\x89PNG", b"\xff\xd8", b"GIF8", b"\x00\x00\x01\x00", b"<svg", b"<?xml"))):
+                  continue
+                path = urlparse(final).path.lower()
+                ext = ".png" if "png" in ctype or data.startswith(b"\x89PNG") else ".jpg" if "jpeg" in ctype or data.startswith(b"\xff\xd8") else ".gif" if "gif" in ctype or data.startswith(b"GIF8") else ".svg" if "svg" in ctype or data.lstrip().startswith((b"<svg", b"<?xml")) else ".ico"
+                open(f"assets/logos/{name}{ext}", "wb").write(data)
+                old = f"./assets/logos/{name}.svg"
+                new = f"./assets/logos/{name}{ext}"
+                for htmlfile in ("index.html", "preview/index.html"):
+                  if os.path.exists(htmlfile):
+                    text = open(htmlfile, encoding="utf-8").read().replace(old, new)
+                    open(htmlfile, "w", encoding="utf-8").write(text)
+                print(f"IMPORTED {name}: {url} -> assets/logos/{name}{ext} ({len(data)} bytes)")
+                saved = True
+                break
+              except Exception as e:
+                print(f"TRY FAILED {name} {url}: {e}")
+            if not saved:
+              print(f"NO WEBSITE ICON FOUND: {name}")
+          PY
+      - name: Commit imported original website assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/logos index.html preview/index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Import original company website logo assets"
+            git push
+          else
+            echo "No asset changes to commit"
+          fi

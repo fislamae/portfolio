@@ -17,7 +17,7 @@ jobs:
           ctx = ssl.create_default_context()
           sources = {
             "damac.svg": ("https://upload.wikimedia.org/wikipedia/commons/1/11/Damac_logo.svg", "svg"),
-            "centrepoint.png": ("https://uaelogos.ae/storage/2728/conversions/Centerpoint-thumb.png", "png")
+            "centrepoint.png": ("https://images.seeklogo.com/logo-png/31/1/centrepoint-logo-png_seeklogo-311859.png?v=1973749271214642416", "png")
           }
           os.makedirs("assets/logos", exist_ok=True)
           for name, (url, kind) in sources.items():

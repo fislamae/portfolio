@@ -1,6 +1,6 @@
 /* Offline-ready cache for the Fakhrul Islam portfolio. No online/offline UI is displayed. */
 const CACHE_PREFIX = "fi-portfolio-";
-const CACHE_NAME = CACHE_PREFIX + "v2";
+const CACHE_NAME = CACHE_PREFIX + "v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",

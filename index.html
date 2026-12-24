@@ -210,7 +210,7 @@ let deferredInstall=null;const installButton=document.getElementById('installApp
     const others=docs.filter(f=>!images.includes(f));
     images.forEach(f=>imageGrid.appendChild(makeCard(f,true)));
     others.forEach(f=>pdfGrid.appendChild(makeCard(f,false)));
-    note.textContent=docs.length+' documents available. New files added to GitHub are listed here automatically.';
+    note.textContent='All attachments are based on physical documents.';
   }catch(err){
     note.textContent='Could not load the latest document list. Previously saved documents may still be available offline.';
     error.style.display='block';error.textContent='Document list update failed: '+err.message;

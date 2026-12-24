@@ -148,7 +148,17 @@ section.panel{margin:26px 0;background:var(--surface);border:1px solid var(--lin
 <a class="document-card" href="./documents/Employee%20of%20the%20Month%203rd%20quarter%202016.jpg" target="_blank" rel="noopener"><span style="font-size:27px;line-height:1.3">🏅</span><span class="document-name">Employee of the Month – 3rd Quarter 2016</span><span class="document-open">Employee recognition document.</span><span class="document-open">Open Document ↗</span></a>
 <a class="document-card" href="./documents/Fire%20Safety%20and%20emergency%20evaluation%202026.jpg" target="_blank" rel="noopener"><span style="font-size:27px;line-height:1.3">🔥</span><span class="document-name">Fire Safety & Emergency Evaluation 2026</span><span class="document-open">Fire safety and emergency evaluation document.</span><span class="document-open">Open Document ↗</span></a>
 <a class="document-card" href="./documents/LOAMS%20Experience%20Certificate%20.jpg" target="_blank" rel="noopener"><span style="font-size:27px;line-height:1.3">📜</span><span class="document-name">LOAMS Experience Certificate</span><span class="document-open">Experience certificate document.</span><span class="document-open">Open Document ↗</span></a>
-<a class="document-card" href="./documents/Letter%20of%20Appreciation%2018%20July%202016.jpg" target="_blank" rel="noopener"><span style="font-size:27px;line-height:1.3">🏅</span><span class="document-name">Letter of ApgetElementById('theme'),menuButton=document.getElementById('menuToggle'),menu=document.getElementById('siteMenu');
+<a class="document-card" href="./documents/Letter%20of%20Appreciation%2018%20July%202016.jpg" target="_blank" rel="noopener"><span style="font-size:27px;line-height:1.3">🏅</span><span class="document-name">Letter of Appreciation – 18 July 2016</span><span class="document-open">Appreciation letter.</span><span class="document-open">Open Document ↗</span></a>
+<a class="document-card" href="./documents/Letter%20of%20Appreciation%2024%20July%202016.jpg" target="_blank" rel="noopener"><span style="font-size:27px;line-height:1.3">🏅</span><span class="document-name">Letter of Appreciation – 24 July 2016</span><span class="document-open">Appreciation letter.</span><span class="document-open">Open Document ↗</span></a>
+<a class="document-card" href="./documents/Letter%20of%20Appreciation%2024%20June%202015.jpg" target="_blank" rel="noopener"><span style="font-size:27px;line-height:1.3">🏅</span><span class="document-name">Letter of Appreciation – 24 June 2015</span><span class="document-open">Appreciation letter.</span><span class="document-open">Open Document ↗</span></a>
+<a class="document-card" href="./documents/Letter%20of%20Appreciation%2025%20January%202016.jpg" target="_blank" rel="noopener"><span style="font-size:27px;line-height:1.3">🏅</span><span class="document-name">Letter of Appreciation – 25 January 2016</span><span class="document-open">Appreciation letter.</span><span class="document-open">Open Document ↗</span></a>
+<a class="document-card" href="./documents/Letter%20of%20Appreciation%2027%20July%202014.jpg" target="_blank" rel="noopener"><span style="font-size:27px;line-height:1.3">🏅</span><span class="document-name">Letter of Appreciation – 27 July 2014</span><span class="document-open">Appreciation letter.</span><span class="document-open">Open Document ↗</span></a>
+<a class="document-card" href="./documents/Letter%20of%20Appreciation%207%20April%202016.jpg" target="_blank" rel="noopener"><span style="font-size:27px;line-height:1.3">🏅</span><span class="document-name">Letter of Appreciation – 7 April 2016</span><span class="document-open">Appreciation letter.</span><span class="document-open">Open Document ↗</span></a>
+<a class="document-card" href="./documents/Letter%20of%20Appreciation%208%20December%202025.jpg" target="_blank" rel="noopener"><span style="font-size:27px;line-height:1.3">🏅</span><span class="document-name">Letter of Appreciation – 8 December 2025</span><span class="document-open">Appreciation letter.</span><span class="document-open">Open Document ↗</span></a>
+</div></section><section class="panel" id="contact"><div class="contact"><div><h2>Let’s Connect</h2><p>For professional opportunities and enquiries, contact Fakhrul Islam.</p></div><div><a href="mailto:fakhrul20628@gmail.com">✉ fakhrul20628@gmail.com</a><a href="tel:+971556948026">☎ +971 55 694 8026</a></div></div></section>
+</main><footer>© <span id="year"></span> Fakhrul Islam · Security Operations Professional · Dubai, UAE</footer>
+<script>
+const root=document.documentElement,theme=document.getElementById('theme'),menuButton=document.getElementById('menuToggle'),menu=document.getElementById('siteMenu');
 let mode='light';try{mode=localStorage.getItem('fi-preview-theme')||'light'}catch(e){}root.dataset.theme=mode;theme.textContent=mode==='dark'?'☀ Switch to Light Mode':'☾ Switch to Dark Mode';
 theme.addEventListener('click',()=>{mode=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=mode;theme.textContent=mode==='dark'?'☀ Switch to Light Mode':'☾ Switch to Dark Mode';try{localStorage.setItem('fi-preview-theme',mode)}catch(e){}});
 menuButton.addEventListener('click',()=>{const open=menu.hidden;menu.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));});
@@ -160,48 +170,5 @@ document.getElementById('printAction').addEventListener('click',()=>{menu.hidden
 document.getElementById('year').textContent=new Date().getFullYear();
 let deferredInstall=null;const installButton=document.getElementById('installApp');window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstall=event;installButton.textContent='＋ Install FI-Portfolio'});installButton.addEventListener('click',async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null}else{alert('To install: on Android Chrome, open the browser menu and choose Install app or Add to Home screen. On iPhone Safari, tap Share, then Add to Home Screen.')}});if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}))}
 </script>
-<script>
-/* Show the six requested supporting-document categories only when a matching file exists. */
-(async function loadSupportingDocuments(){
-  const grid=document.getElementById('certificateGrid');
-  const note=document.getElementById('documentGalleryNote');
-  const error=document.getElementById('documentGalleryError');
-  const owner='fislamae',repo='portfolio',branch='main',folder='documents';
-  const base='./documents/';
-  const items=[
-    {icon:'📄',title:'Fundamental Digital Marketing',description:'Google certificate / document',match:/fundamental.*digital.*marketing|digital.*marketing/i},
-    {icon:'🏅',title:'IFFCO Certificate of Appreciation',description:'Recognition document',match:/iffco/i},
-    {icon:'📄',title:'G4S Appreciation',description:'Appreciation letter',match:/g4s.*(appreciation|letter)|appreciation.*g4s/i},
-    {icon:'💻',title:'Basic Computer Course',description:'Course document',match:/basic.*computer|computer.*basic/i},
-    {icon:'🖥️',title:'Basic Hardware Course',description:'Course document',match:/basic.*hardware|hardware.*basic/i},
-    {icon:'🌐',title:'Basic Network Course',description:'Course document',match:/basic.*network|network.*basic/i}
-  ];
-  try{
-    const response=await fetch('https://api.github.com/repos/'+owner+'/'+repo+'/contents/'+folder+'?ref='+branch,{headers:{'Accept':'application/vnd.github+json'},cache:'no-store'});
-    if(!response.ok)throw new Error('GitHub returned '+response.status);
-    const files=await response.json();
-    const docs=files.filter(f=>f.type==='file'&&!f.name.startsWith('.'));
-    let shown=0;
-    items.forEach(item=>{
-      const file=docs.find(f=>item.match.test(f.name));
-      if(!file)return;
-      const card=document.createElement('a');
-      card.className='document-card';
-      card.href=base+encodeURIComponent(file.name);
-      card.target='_blank';card.rel='noopener';
-      const icon=document.createElement('span');
-      icon.textContent=item.icon;
-      icon.style.cssText='font-size:27px;line-height:1.3;margin-bottom:2px';
-      const title=document.createElement('span');title.className='document-name';title.textContent=item.title;
-      const desc=document.createElement('span');desc.className='document-open';desc.textContent=item.description;
-      const open=document.createElement('span');open.className='document-open';open.textContent='Open document ↗';
-      card.append(icon,title,desc,open);grid.appendChild(card);shown++;
-    });
-    note.textContent=shown?shown+' supporting document'+(shown===1?'':'s')+' available.':'No matching supporting documents were found in the documents folder yet.';
-  }catch(err){
-    note.textContent='Could not load the supporting-document list. Please try again later.';
-    error.style.display='block';error.textContent=err.message;
-  }
-})();
-</script>
+
 </body></html>

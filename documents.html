@@ -8,7 +8,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Segoe UI,Arial,sans-serif}
 .wrap{max-width:1000px;margin:0 auto;padding:28px 22px 60px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 24px;box-shadow:var(--shadow)}
-.identity{display:flex;align-items:center;gap:16px}.photo{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:center 35%;border:3px solid var(--line);box-shadow:0 4px 14px #172b3a18}
+.identity{display:flex;align-items:center;gap:16px}.photo{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:center 35%;border:3px solid var(--line);box-shadow:0 4px 14px #172b3a18}.photo-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}.photo-actions a{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:5px 9px;color:var(--brand);font-size:10px;font-weight:800;text-decoration:none;white-space:nowrap}.photo-actions a.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
 .eyebrow{font-size:10px;letter-spacing:.16em;font-weight:850;color:var(--muted);margin:0;text-transform:uppercase}
 h1{font-size:24px;line-height:1.2;color:var(--brand);margin:4px 0}.sub{font-size:12px;color:var(--muted);margin:0}
 .btn{display:inline-block;background:var(--brand);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800}
@@ -25,7 +25,7 @@ h1{font-size:24px;line-height:1.2;color:var(--brand);margin:4px 0}.sub{font-size
 </style>
 </head>
 <body><main class="wrap">
-<header class="top"><div class="identity"><img class="photo" src="./assets/current-portfolio-photo.jpg" alt="Fakhrul Islam"><div><p class="eyebrow">Fakhrul Islam · Portfolio</p><h1>Documents Library</h1><p class="sub">Certificates, training records, experience documents and appreciation letters</p></div></div><a class="btn" href="./documents-upload.html">＋ Upload Documents</a></header>
+<header class="top"><div class="identity"><img class="photo" src="./assets/current-portfolio-photo.jpg" alt="Fakhrul Islam"><div><p class="eyebrow">Fakhrul Islam · Portfolio</p><h1>Documents Library</h1><p class="sub">Certificates, training records, experience documents and appreciation letters</p><div class="photo-actions"><a class="primary" href="./assets/current-portfolio-photo.jpg" target="_blank" rel="noopener">View Photo ↗</a><a href="./assets/current-portfolio-photo.jpg" download="Fakhrul-Islam-Profile-Photo.jpg">↓ Download Photo</a></div></div></div><a class="btn" href="./documents-upload.html">＋ Upload Documents</a></header>
 <a class="back" href="./index.html">← Back to Portfolio</a>
 <h2 class="heading">Certificates &amp; Documents</h2><p class="intro">Browse the available supporting documents. Select a document to view it or download a copy.</p>
 <div id="list" class="list"><div class="state">Loading documents…</div></div>

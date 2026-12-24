@@ -1,5 +1,7 @@
 name: Import DAMAC and Centrepoint logos
 on:
+  push:
+    branches: ["main"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -8,46 +10,43 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download brand logo images
+      - name: Download and validate logo assets
         run: |
           python - <<'PY'
           import os, ssl, urllib.request
           ctx = ssl.create_default_context()
           sources = {
-            "damac.png": "https://thefirstpoint.ae/storage/Developer_logo/jeSWT0HCuxDT0rbQPIBtbnOT8BAMLxW9ILcqibXd.png",
-            "centrepoint.jpg": "https://mcpprodcdn.azureedge.net/uploads/store/logo/65b26d87376ea.jpg"
+            "damac.svg": ("https://upload.wikimedia.org/wikipedia/commons/1/11/Damac_logo.svg", "svg"),
+            "centrepoint.png": ("https://uaelogos.ae/storage/2728/conversions/Centerpoint-thumb.png", "png")
           }
           os.makedirs("assets/logos", exist_ok=True)
-          for name, url in sources.items():
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36", "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8", "Referer": "https://www.google.com/"})
-            with urllib.request.urlopen(req, timeout=45, context=ctx) as response:
+          for name, (url, kind) in sources.items():
+            req = urllib.request.Request(url, headers={
+              "User-Agent": "Mozilla/5.0 (compatible; PortfolioLogoImporter/1.0)",
+              "Accept": "image/svg+xml,image/png,image/*,*/*"
+            })
+            with urllib.request.urlopen(req, timeout=60, context=ctx) as response:
               data = response.read()
               final_url = response.geturl()
-            valid = data.startswith(b"\x89PNG") if name.endswith(".png") else data.startswith(b"\xff\xd8\xff")
-            if len(data) < 500 or not valid:
-              raise RuntimeError(f"Invalid image for {name}: {len(data)} bytes from {final_url}")
-            with open("assets/logos/" + name, "wb") as output:
-              output.write(data)
-            print(f"IMPORTED {name}: {len(data)} bytes from {final_url}")
+              content_type = response.headers.get("Content-Type", "")
+            if len(data) < 500:
+              raise RuntimeError(f"{name}: file too small ({len(data)} bytes), source={final_url}")
+            if kind == "svg" and b"<svg" not in data[:5000].lower():
+              raise RuntimeError(f"{name}: response is not SVG, type={content_type}, source={final_url}")
+            if kind == "png" and not data.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+              raise RuntimeError(f"{name}: response is not PNG, type={content_type}, source={final_url}")
+            with open("assets/logos/" + name, "wb") as f:
+              f.write(data)
+            print(f"IMPORTED {name}: {len(data)} bytes; {content_type}; {final_url}")
           PY
-      - name: Update local logo references and commit
+      - name: Commit local logo assets
         run: |
-          python - <<'PY'
-          for path in ("index.html", "preview/index.html"):
-            try:
-              with open(path, encoding="utf-8") as file:
-                html = file.read()
-            except FileNotFoundError:
-              continue
-            html = html.replace("./assets/logos/damac.svg", "./assets/logos/damac.png")
-            html = html.replace("../assets/logos/damac.svg", "../assets/logos/damac.png")
-            html = html.replace("./assets/logos/centrepoint.svg", "./assets/logos/centrepoint.jpg")
-            html = html.replace("../assets/logos/centrepoint.svg", "../assets/logos/centrepoint.jpg")
-            with open(path, "w", encoding="utf-8") as file:
-              file.write(html)
-          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
-          git add assets/logos/damac.png assets/logos/centrepoint.jpg index.html preview/index.html
-          git commit -m "Add DAMAC and Centrepoint logo images"
-          git push
+          git add assets/logos/damac.svg assets/logos/centrepoint.png
+          if git diff --cached --quiet; then
+            echo "Logo assets already current."
+          else
+            git commit -m "Replace DAMAC and Centrepoint logo assets"
+            git push
+          fi

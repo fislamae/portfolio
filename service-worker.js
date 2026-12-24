@@ -88,10 +88,7 @@ self.addEventListener("fetch", event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(request);
-    if (cached) {
-      event.waitUntil(fetch(request).then(response => cacheSuccessfulResponse(cache, request, response)).catch(() => null));
-      return cached;
-    }
+    if (cached) return cached;
     try {
       const response = await fetch(request);
       return await cacheSuccessfulResponse(cache, request, response);

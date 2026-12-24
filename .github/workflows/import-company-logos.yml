@@ -1,4 +1,4 @@
-name: Import original company website icons
+name: Import original DAMAC and Centrepoint logo files
 on:
   push:
     branches: ["main"]
@@ -10,58 +10,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.x"
-      - name: Download original icons from company websites
+      - name: Download source logo files
         run: |
           python - <<'PY'
-          import os, ssl, urllib.request
-          from html.parser import HTMLParser
-          from urllib.parse import urljoin
+          import ssl, urllib.request, os
           ctx=ssl._create_unverified_context()
-          sites={
-            "damac":["https://www.damacproperties.com/","https://damacproperties.com/","https://www.damacproperties.com/en"],
-            "kuwait-airways":["https://www.kuwaitairways.com/","https://kuwaitairways.com/"],
-            "centrepoint":["https://www.centrepointstores.com/ae/en","https://centrepointstores.com/ae/en","https://www.centrepointstores.com/"]
+          sources={
+            "damac.svg":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Damac_logo.svg",
+            "centrepoint.svg":"https://uaelogos.ae/public/download-logo/centrepoint/2729"
           }
-          class Parser(HTMLParser):
-            def __init__(self): super().__init__(); self.icons=[]
-            def handle_starttag(self,tag,attrs):
-              a=dict(attrs)
-              if tag.lower()=="link" and a.get("href") and "icon" in a.get("rel","").lower(): self.icons.append(a["href"])
           os.makedirs("assets/logos",exist_ok=True)
-          for name,pages in sites.items():
-            saved=False
-            for page in pages:
-              try:
-                req=urllib.request.Request(page,headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36","Accept":"text/html,*/*"})
-                with urllib.request.urlopen(req,timeout=20,context=ctx) as r: html=r.read().decode("utf-8","replace"); base=r.geturl()
-                p=Parser(); p.feed(html)
-                urls=[urljoin(base,x) for x in p.icons]+[urljoin(base,"/favicon.ico")]
-                for url in urls:
-                  try:
-                    req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0","Accept":"image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"})
-                    with urllib.request.urlopen(req,timeout=20,context=ctx) as r: data=r.read(); ct=r.headers.get("Content-Type","").lower()
-                    if len(data)<100 or not (ct.startswith("image/") or data.startswith((b"\x89PNG",b"\xff\xd8",b"GIF8",b"\x00\x01\x00\x00",b"<svg",b"<?xml"))): continue
-                    ext=".png" if "png" in ct or data.startswith(b"\x89PNG") else ".jpg" if "jpeg" in ct or data.startswith(b"\xff\xd8") else ".gif" if "gif" in ct or data.startswith(b"GIF8") else ".svg" if "svg" in ct or data.lstrip().startswith((b"<svg",b"<?xml")) else ".ico"
-                    open(f"assets/logos/{name}{ext}","wb").write(data)
-                    for file in ("index.html","preview/index.html"):
-                      if os.path.exists(file):
-                        s=open(file,encoding="utf-8").read().replace(f"./assets/logos/{name}.svg",f"./assets/logos/{name}{ext}")
-                        open(file,"w",encoding="utf-8").write(s)
-                    print(f"IMPORTED {name} {url} {len(data)} bytes"); saved=True; break
-                  except Exception as e: print(f"ICON FAILED {name} {url}: {e}")
-                if saved: break
-              except Exception as e: print(f"SITE FAILED {name} {page}: {e}")
-            if not saved: print(f"NO OFFICIAL WEBSITE ICON FOUND FOR {name}")
+          for name,url in sources.items():
+            req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; PortfolioAssetImport/1.0)","Accept":"image/svg+xml,image/*,*/*"})
+            with urllib.request.urlopen(req,timeout=40,context=ctx) as r:
+              data=r.read(); ctype=r.headers.get("Content-Type","").lower(); final=r.geturl()
+            if len(data)<300 or not (b"<svg" in data[:2000] or b"<?xml" in data[:2000] or data.startswith(b"\x89PNG") or data.startswith(b"\xff\xd8")):
+              raise RuntimeError(f"Unexpected response for {name}: {ctype}, {len(data)} bytes, {final}")
+            open("assets/logos/"+name,"wb").write(data)
+            print(f"IMPORTED {name} from {final}; {len(data)} bytes; {ctype}")
           PY
-      - name: Commit imported assets
+      - name: Update local references and commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/logos index.html preview/index.html
-          if ! git diff --cached --quiet; then
-            git commit -m "Import remaining company website logo assets"
-            git push
-          fi
+          git add assets/logos
+          git commit -m "Add DAMAC and Centrepoint source logo files"
+          git push

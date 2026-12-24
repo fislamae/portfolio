@@ -1,6 +1,6 @@
 /* Offline-ready cache for the Fakhrul Islam portfolio. No online/offline UI is displayed. */
 const CACHE_PREFIX = "fi-portfolio-";
-const CACHE_NAME = CACHE_PREFIX + "v3";
+const CACHE_NAME = CACHE_PREFIX + "v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -81,6 +81,19 @@ self.addEventListener("fetch", event => {
           status: 503,
           headers: { "Content-Type": "text/plain; charset=utf-8" }
         });
+      }
+    })());
+    return;
+  }
+
+  if (url.hostname === "api.github.com") {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(request);
+        return await cacheSuccessfulResponse(cache, request, response);
+      } catch (_) {
+        return (await cache.match(request)) || Response.error();
       }
     })());
     return;

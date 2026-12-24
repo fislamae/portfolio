@@ -1,14 +1,61 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172b3a"><title>Documents | Fakhrul Islam</title><style>
-:root{--bg:#f3f6f8;--card:#fff;--ink:#172b3a;--muted:#5e707b;--brand:#244b5b;--line:#dce5e9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Segoe UI,Arial,sans-serif}.wrap{max-width:900px;margin:5vh auto;padding:20px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.btn{display:inline-block;background:var(--brand);color:#fff;padding:11px 15px;border-radius:10px;text-decoration:none;font-weight:750}.list{display:grid;gap:10px;margin-top:20px}.file{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px}.file a{color:var(--brand);font-weight:750;text-decoration:none;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted)}.state{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:20px;color:var(--muted)}h1{color:var(--brand)}@media(max-width:560px){.file{align-items:flex-start;flex-direction:column}}
-</style></head><body><main class="wrap"><div class="top"><div><p>FAKHRUL ISLAM · PORTFOLIO</p><h1>Documents Library</h1><p class="meta">Files published from the main GitHub documents folder.</p></div><a class="btn" href="./documents-upload.html">＋ Upload Documents</a></div><div id="list" class="list"><div class="state">Loading documents…</div></div></main><script>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172b3a">
+<title>Documents | Fakhrul Islam</title>
+<style>
+:root{--bg:#f3f6f8;--surface:#fff;--ink:#172b3a;--muted:#5e707b;--brand:#244b5b;--line:#dce5e9;--accent:#c49b59;--shadow:0 16px 44px #172b3a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 22px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 24px;box-shadow:var(--shadow)}
+.identity{display:flex;align-items:center;gap:16px}.photo{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:center 35%;border:3px solid var(--line);box-shadow:0 4px 14px #172b3a18}
+.eyebrow{font-size:10px;letter-spacing:.16em;font-weight:850;color:var(--muted);margin:0;text-transform:uppercase}
+h1{font-size:24px;line-height:1.2;color:var(--brand);margin:4px 0}.sub{font-size:12px;color:var(--muted);margin:0}
+.btn{display:inline-block;background:var(--brand);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800}
+.back{display:inline-block;color:var(--brand);font-size:12px;font-weight:800;text-decoration:none;margin:18px 2px}
+.heading{margin:12px 2px 6px;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.intro{font-size:13px;color:var(--muted);margin:0 2px 16px}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 20px;box-shadow:var(--shadow)}
+.file{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}.file:last-child{border-bottom:0}
+.docicon{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;background:#edf2f4;font-size:18px}
+.info{min-width:0}.name{display:block;color:var(--brand);font-size:13px;font-weight:850;line-height:1.4}.desc{font-size:12px;line-height:1.5;color:var(--muted);margin:4px 0 0}
+.actions{display:flex;gap:7px;align-items:center}.view{color:var(--brand);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap}.view.primary{background:#edf2f4}
+.state{padding:20px;color:var(--muted);font-size:13px}
+@media(max-width:600px){.wrap{padding:14px 12px 40px}.top{padding:16px}.photo{width:62px;height:62px}.identity{gap:12px}h1{font-size:20px}.file{grid-template-columns:32px minmax(0,1fr);gap:10px;padding:13px 0}.docicon{width:30px;height:30px;font-size:16px}.actions{grid-column:2;justify-self:start}.name{font-size:12px}.desc{font-size:11px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="identity"><img class="photo" src="./assets/current-portfolio-photo.jpg" alt="Fakhrul Islam"><div><p class="eyebrow">Fakhrul Islam · Portfolio</p><h1>Documents Library</h1><p class="sub">Certificates, training records, experience documents and appreciation letters</p></div></div><a class="btn" href="./documents-upload.html">＋ Upload Documents</a></header>
+<a class="back" href="./index.html">← Back to Portfolio</a>
+<h2 class="heading">Certificates &amp; Documents</h2><p class="intro">Browse the available supporting documents. Select a document to view it or download a copy.</p>
+<div id="list" class="list"><div class="state">Loading documents…</div></div>
+</main>
+<script>
 const owner='fislamae',repo='portfolio',branch='main',folder='documents';
 const list=document.getElementById('list');
-function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-fetch('https://api.github.com/repos/'+owner+'/'+repo+'/contents/'+folder+'?ref='+branch,{headers:{'Accept':'application/vnd.github+json'}}).then(r=>{if(!r.ok)throw Error('GitHub returned '+r.status);return r.json()}).then(files=>{const docs=files.filter(f=>f.type==='file'&&f.name!=='README.md');if(!docs.length){list.innerHTML='<div class="state">No documents uploaded yet. Use “Upload Documents” to add your first file.</div>';return;}list.innerHTML=docs.map(f=>'<article class="file"><div><a href="'+'./documents/'+encodeURIComponent(f.name)+'" target="_blank" rel="noopener">'+esc(f.name)+'</a><div class="meta">'+(f.size<1024?f.size+' bytes':(f.size/1024).toFixed(1)+' KB')+'</div></div><a class="btn" href="'+esc(f.download_url)+'" download>Download</a></article>').join('')}).catch(e=>{list.innerHTML='<div class="state">Could not load the file list. Please refresh later. ('+esc(e.message)+')</div>'});
-</script><script>
-if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
-}
+const details={
+'Amazon.pdf':['Amazon Awareness Training','📄','Supporting document related to Amazon site awareness training.'],
+'Cyber Hygiene Training .jpg':['Cyber Hygiene Training Certificate','🛡️','Successfully completed Cyber Hygiene Training, jointly organised by The Asia Foundation and SAJIDA Foundation on 19 June 2026.'],
+'DXB.pdf':['Dubai Airport Customer Service Training and Appreciation Certificate','✈️','Supporting document for customer service training and professional service at Dubai International Airport.'],
+'Employee of the Month 2nd quarter 2016.jpg':['Employee of the Month — Q2 2016','🏅','Recognised by G4S for loyalty, hard work and dedication to service during the second quarter of 2016.'],
+'Employee of the Month 3rd quarter 2016.jpg':['Employee of the Month — Q3 2016','🏅','Recognised by G4S for exceptional performance and going beyond the call of duty during the third quarter of 2016.'],
+'Fire Safety and emergency evaluation 2026.jpg':['Fire Safety & Emergency Evacuation Training — 2026','🔥','Successfully attended and completed G4S Fire Safety and Emergency Evacuation training on 9 January 2026.'],
+'LOAMS Experience Certificate .jpg':['LOAMS Experience Certificate','📜','Confirms two years of service as a Security Officer in the LOAMS Security Command Centre, from January 2023 to February 2025.'],
+'Letter of Appreciation 18 July 2016.jpg':['Letter of Appreciation — 18 July 2016','🏅','Appreciated by G4S Operations Management for dedication, commitment and exemplary security service at Centre Point, Al Ghurair Centre.'],
+'Letter of Appreciation 24 July 2016.jpg':['Letter of Appreciation — 24 July 2016','🏅','Commended by G4S for apprehending a shoplifter at Centre Point, Al Ghurair Centre and maintaining professional security standards.'],
+'Letter of Appreciation 24 June 2015.jpg':['Letter of Appreciation — 24 June 2015','🏅','Recognised by G4S for professional security service and successfully apprehending a shoplifter at Centre Point, Al Ghurair Centre.'],
+'Letter of Appreciation 25 January 2016.jpg':['Letter of Appreciation — 25 January 2016','🏅','Appreciated by G4S for professional conduct, excellent performance and promptly reporting a shoplifting incident at Centre Point, Al Ghurair Centre.'],
+'Letter of Appreciation 27 July 2014.jpg':['Letter of Appreciation — 27 July 2014','🏅','Recognised by G4S management for dedication to duty and effective security service, including apprehending a shoplifter at Centre Point, Al Ghurair Centre.'],
+'Letter of Appreciation 7 April 2016.jpg':['Letter of Appreciation — 7 April 2016','🏅','Commended by G4S for dedication, professionalism and contribution to successful security operations at Centre Point, Al Ghurair Centre.'],
+'Letter of Appreciation 8 December 2025.jpg':['Letter of Appreciation — 8 December 2025','🏅','Appreciated by G4S Operations Department for outstanding contribution, professionalism and dedication during an event in Abu Dhabi.']
+};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fallbackTitle(name){return name.replace(/\.[^.]+$/,'').replace(/[._-]+/g,' ').replace(/\s+/g,' ').trim();}
+fetch('https://api.github.com/repos/'+owner+'/'+repo+'/contents/'+folder+'?ref='+branch,{headers:{'Accept':'application/vnd.github+json'}})
+.then(r=>{if(!r.ok)throw Error('GitHub returned '+r.status);return r.json()})
+.then(files=>{const docs=files.filter(f=>f.type==='file'&&f.name!=='README.md');if(!docs.length){list.innerHTML='<div class="state">No documents uploaded yet. Use “Upload Documents” to add your first file.</div>';return;}
+list.innerHTML=docs.map(f=>{const d=details[f.name]||[fallbackTitle(f.name),'📄','Supporting document.'];const url='./documents/'+encodeURIComponent(f.name);return '<article class="file"><span class="docicon" aria-hidden="true">'+d[1]+'</span><div class="info"><span class="name">'+esc(d[0])+'</span><p class="desc">'+esc(d[2])+'</p></div><div class="actions"><a class="view primary" href="'+url+'" target="_blank" rel="noopener">View Document ↗</a><a class="view" href="'+esc(f.download_url)+'" download>Download</a></div></article>'}).join('')})
+.catch(e=>{list.innerHTML='<div class="state">Could not load the file list. Please refresh later. ('+esc(e.message)+')</div>'});
 </script>
+<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script>
 </body></html>

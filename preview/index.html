@@ -59,4 +59,9 @@ section.panel{margin:26px 0;background:var(--surface);border:1px solid var(--lin
 <script>
 const root=document.documentElement,theme=document.getElementById('theme');let mode='light';try{mode=localStorage.getItem('fi-preview-theme')||'light'}catch(e){}root.dataset.theme=mode;theme.textContent=mode==='dark'?'☀ Light':'☾ Dark';theme.addEventListener('click',()=>{mode=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=mode;theme.textContent=mode==='dark'?'☀ Light':'☾ Dark';try{localStorage.setItem('fi-preview-theme',mode)}catch(e){}});document.getElementById('year').textContent=new Date().getFullYear();
 </script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("../service-worker.js").catch(() => {}));
+}
+</script>
 </body></html>

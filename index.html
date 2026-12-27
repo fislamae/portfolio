@@ -217,7 +217,7 @@ let deferredInstall=null;const installButton=document.getElementById('installApp
   'Letter of Appreciation 7 April 2016.jpg':['Letter of Appreciation — 7 April 2016','🏅','Commended by G4S for dedication, professionalism and contribution to successful security operations at Centre Point, Al Ghurair Centre.'],
   'Letter of Appreciation 8 December 2025.jpg':['Letter of Appreciation — 8 December 2025','🏅','Appreciated by G4S Operations Department for outstanding contribution, professionalism and dedication during an event in Abu Dhabi.']
  };
- const fallbackTitle=name=>name.replace(/\\.[^.]+$/,'').replace(/[._-]+/g,' ').replace(/\\s+/g,' ').trim();
+ const fallbackTitle=name=>{const base=name.includes('.')?name.slice(0,name.lastIndexOf('.')):name;return base.replaceAll('_',' ').replaceAll('-',' ').split(' ').filter(Boolean).join(' ');};
  const make=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
  fetch('https://api.github.com/repos/fislamae/portfolio/contents/documents?ref=main',{headers:{Accept:'application/vnd.github+json'}})
  .then(response=>{if(!response.ok)throw new Error('GitHub returned '+response.status);return response.json();})
